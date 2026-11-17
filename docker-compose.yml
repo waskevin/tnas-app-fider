@@ -1,0 +1,9 @@
+services:
+  fider:
+    image: 
+getfider/fider
+:
+stable
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai

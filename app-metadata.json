@@ -1,0 +1,13 @@
+{
+  "name": "Fider",
+  "source": "https://fider.io",
+  "docker_image": "getfider/fider:stable",
+  "version": "stable",
+  "repository": "https://github.com/waskevin/tnas-app-fider",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "description": "Fider container application prepared for TerraMaster TOS",
+  "submission_status": "not_submitted"
+}
