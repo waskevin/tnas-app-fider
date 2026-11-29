@@ -4,3 +4,27 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      PORT: 3000
+      BASE_URL: ${BASE_URL:-http://localhost:10064}
+      DATABASE_URL: postgres://fider:${DB_PASSWORD:-change-this-password}@db:5432/fider?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:-change-this-jwt-secret}
+      EMAIL_NOREPLY: ${EMAIL_NOREPLY:-noreply@example.com}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "10064:3000"
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fider
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-this-password}
+      POSTGRES_DB: fider
+    volumes:
+      - ./pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fider -d fider"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
